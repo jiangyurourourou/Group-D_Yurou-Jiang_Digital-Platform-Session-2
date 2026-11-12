@@ -28,11 +28,11 @@ describe("30 Oct session game rules", () => {
     if (!game?.pairs) throw new Error("Missing matching game");
     render(<MatchingGame game={game} />);
     for (const pair of game.pairs) {
-      fireEvent.click(screen.getByRole("button", { name: pair.role, exact: true }));
-      fireEvent.click(screen.getByRole("button", { name: pair.job, exact: true }));
+      fireEvent.click(screen.getByRole("button", { name: pair.role }));
+      fireEvent.click(screen.getByRole("button", { name: pair.job }));
     }
     expect(screen.getByText("Score: 6 / 6")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Brief Writer", exact: true })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Brief Writer" })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: "Play again" }));
     expect(screen.getByText("Score: 0 / 6")).toBeInTheDocument();
     expect(matchCorrect(0, 1)).toBe(false);

@@ -39,7 +39,7 @@ function Index() {
         <div className="mx-auto flex max-w-3xl gap-2 overflow-x-auto px-4 py-3">
           <button onClick={() => setTab("home")} className={tab === "home" ? "tab tab-active" : "tab"}>Home</button>
           {sessions.map((s) => (
-            <Button variant="ghost" key={s.id} onClick={() => setTab(s.id)} className={`${tab === s.id ? "tab tab-active" : "tab"} h-auto shrink-0`}>
+            <Button variant={tab === s.id ? "default" : "ghost"} key={s.id} onClick={() => setTab(s.id)} className={`${tab === s.id ? "tab tab-active" : "tab"} h-auto shrink-0 shadow-none`}>
               {s.date} · {s.title}
             </Button>
           ))}
