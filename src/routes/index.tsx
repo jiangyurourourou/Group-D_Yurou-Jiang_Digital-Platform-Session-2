@@ -3,6 +3,8 @@ import { useState } from "react";
 import { sessions } from "@/data/sessions";
 import { Bow } from "@/components/Bow";
 import { QuizGame } from "@/components/QuizGame";
+import { MatchingGame, OrderingGame } from "@/components/WorkflowGames";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,9 +39,9 @@ function Index() {
         <div className="mx-auto flex max-w-3xl gap-2 overflow-x-auto px-4 py-3">
           <button onClick={() => setTab("home")} className={tab === "home" ? "tab tab-active" : "tab"}>Home</button>
           {sessions.map((s) => (
-            <button key={s.id} onClick={() => setTab(s.id)} className={tab === s.id ? "tab tab-active" : "tab"}>
+            <Button variant="ghost" key={s.id} onClick={() => setTab(s.id)} className={`${tab === s.id ? "tab tab-active" : "tab"} h-auto shrink-0`}>
               {s.date} · {s.title}
-            </button>
+            </Button>
           ))}
         </div>
       </nav>
@@ -65,7 +67,7 @@ function Index() {
                 <button key={s.id} onClick={() => setTab(s.id)} className="card text-left transition hover:-translate-y-1">
                   <span className="pill">{s.date} · {s.event}</span>
                   <p className="mt-2 font-display text-xl">{s.title}</p>
-                  <p className="text-sm text-muted-foreground">{s.games.reduce((n, g) => n + g.questions.length, 0)} questions</p>
+                  <p className="text-sm text-muted-foreground">{s.games.reduce((n, g) => n + g.questions.length, 0)} questions{s.games.some((g) => g.kind) ? " · matching & ordering" : ""}</p>
                 </button>
               ))}
             </div>
@@ -76,6 +78,9 @@ function Index() {
               <span className="pill">{session.date} · {session.event}</span>
               <h2 className="mt-2 font-display text-3xl">{session.title}</h2>
               <p className="text-sm text-muted-foreground">Speaker: {session.speakers.join(", ")}</p>
+              {session.subtitle && <p className="mt-3 font-display text-lg">{session.subtitle}</p>}
+              {session.intro && <p className="mt-3 leading-relaxed">{session.intro}</p>}
+              {!session.takeawayCards && <>
               <hr className="ribbon-line my-6" />
               <h3 className="font-display"><Bow /> Key takeaways</h3>
               <ul className="mt-2 space-y-2">
@@ -83,9 +88,14 @@ function Index() {
                   <li key={t} className="flex gap-2"><span className="text-muted-foreground">♡</span>{t}</li>
                 ))}
               </ul>
+              </>}
             </section>
+            {session.takeawayCards && <section>
+              <h3 className="mb-4 font-display text-xl"><Bow /> Key takeaways</h3>
+              <div className="grid gap-3 sm:grid-cols-2">{session.takeaways.map((t) => <article key={t} className="card !p-5 text-sm leading-relaxed"><span className="mr-2 text-muted-foreground">♡</span>{t}</article>)}</div>
+            </section>}
             {session.games.map((g) => (
-              <QuizGame key={session.id + g.title} game={g} />
+              g.kind === "matching" ? <MatchingGame key={session.id + g.title} game={g} /> : g.kind === "ordering" ? <OrderingGame key={session.id + g.title} game={g} /> : <QuizGame key={session.id + g.title} game={g} />
             ))}
           </>
         )}
