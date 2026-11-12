@@ -1,0 +1,2 @@
+- [ ] Add the 30 Oct session and its three games.
+- [ ] Check scoring, replay, and phone/laptop layouts.

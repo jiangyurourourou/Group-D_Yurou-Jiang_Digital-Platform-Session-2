@@ -8,6 +8,10 @@ export type Question = {
 
 export type Game = {
   title: string;
+  kind?: "matching" | "ordering";
+  pairs?: { role: string; job: string }[];
+  steps?: string[];
+  explanation?: string;
   shuffle?: boolean; // shuffle answer options each play
   questions: Question[];
 };
@@ -18,6 +22,9 @@ export type Session = {
   event: string; // e.g. "Vibe Coding · ESSEC x LaunchLab"
   title: string; // tab title, e.g. "Part 1 · Yibo – Design & Build with Claude"
   speakers: string[];
+  subtitle?: string;
+  intro?: string;
+  takeawayCards?: boolean;
   takeaways: string[];
   games: Game[];
 };
@@ -140,6 +147,65 @@ export const sessions: Session[] = [
           mc("What happens when you log out?", "The token is thrown away", ["Your account is deleted", "Your password changes", "The website closes"], "Without the token, the site no longer knows it's you."),
           mc("Logging in is really…", "An API call (a request to another computer)", ["A file saved on your desktop", "A change to the CSS", "A GitHub commit"], "Your browser sends your details to a server and waits for its reply."),
           mc("Which tool adds login and a database, and connects to GitHub, Vercel and Lovable?", "Supabase", ["Canva", "tiiny.host", "Google Slides"], "Supabase provides login and a database and plugs into those tools."),
+        ],
+      },
+    ],
+  },
+  {
+    id: "marketing-30-oct",
+    date: "30 Oct",
+    event: "Guest Speaker Session",
+    title: "Building an AI Marketing Team",
+    speakers: ["Nick Goh – CEO, INSPIRO Consulting; CMO, Yellow Pages Singapore"],
+    subtitle: "A lite agentic workflow with Claude",
+    intro: "Nick built a 6-role AI marketing team in Claude, each role saved as a reusable skill, and ran a (fictional, for teaching) Louis Vuitton 'Terra' handbag launch from email brief to finished Instagram post.",
+    takeawayCards: true,
+    takeaways: [
+      "AI is reshaping agencies and jobs, so marketers should learn to direct AI teams",
+      "Split the work into roles: a planning team and a production team",
+      "Each role is a Claude skill with clear inputs and outputs, chained in a handoff",
+      "A human approves the strategy before production starts",
+      'Automate the start: a scheduled task reads the "Marketing Brief" email every day',
+      "Guardrails matter: no unverified claims, no faking a real person's likeness",
+      "Let AI score the creative, then improve the idea, not just the polish",
+    ],
+    games: [
+      {
+        title: "Game A – Who does what?", kind: "matching", questions: [],
+        pairs: [
+          { role: "Brief Writer", job: "Drafts the brief: goal, audience, budget, timing" },
+          { role: "Brief Validator", job: "Critiques the brief in a fresh chat and gives a verdict and top fixes" },
+          { role: "Strategist", job: "Turns the validated brief into the Big Idea one-pager" },
+          { role: "Designer / Art Director", job: "Creates the key visuals, e.g. with Higgsfield" },
+          { role: "Copywriter", job: "Builds the messaging hierarchy and adapts copy per channel" },
+          { role: "Reviewer", job: "Checks the work against brand voice and the brief, then signs off" },
+        ],
+      },
+      {
+        title: "Game B – Put the handoff chain in order", kind: "ordering", questions: [],
+        steps: [
+          "Brief Writer drafts the brief",
+          "Brief Validator checks it with fresh eyes",
+          "Strategist shapes the Big Idea",
+          "You approve it and save it to the knowledge base",
+          "Designer + Copywriter make the key visuals and channel messaging",
+          "Reviewer checks brand voice",
+        ],
+        explanation: "The human sits in the middle on purpose, so nothing gets produced before the strategy is approved.",
+      },
+      {
+        title: "Game C – Quick quiz", shuffle: true,
+        questions: [
+          mc("Why does the Brief Validator work in a new chat?", "So it judges the brief with fresh eyes, not biased by how it was written", ["To avoid saving the brief", "To skip the strategy stage", "To make the visuals automatically"], "A fresh chat avoids bias from the conversation that created the brief."),
+          mc("How did the workflow start without anyone typing a prompt?", 'A scheduled task ran every day, found the email labelled "Marketing Brief" and ran the Brief Builder skill', ["The Designer opened Instagram", "A new prompt was typed every morning", "The Reviewer started it after sign-off"], "The daily scheduled task read the labelled email and started Brief Builder."),
+          mc('What is a "skill" in Claude?', "A saved set of instructions for one job, reused every time (like Brief Builder or KV Concept Builder)", ["A one-time chat message", "A marketing team's budget", "A finished Instagram post"], "A skill packages reusable instructions for a specific job."),
+          mc("Facts the AI could not verify were marked as…", '"[to confirm]" placeholders, instead of being invented', ["Confirmed facts", "Deleted without notice", "Celebrity quotes"], 'Unverified facts stay as "[to confirm]" until someone checks them.'),
+          mc("Asked to put a real celebrity ambassador's face into the ad, Claude…", "Declined, because it could imply an endorsement she never gave, and suggested a fictional model instead", ["Invented an endorsement quote", "Used her face without checking", "Removed all brand guardrails"], "A fictional model avoids suggesting an unapproved real-person endorsement."),
+          mc("The Big Idea line used in the final post was…", '"Nothing to explain."', ['"Luxury for everyone."', '"Made for tomorrow."', '"A world of possibilities."'], 'The final post used the Big Idea line "Nothing to explain."'),
+          mc("Which tools made the key visuals and video?", "ChatGPT for images and Higgsfield / Cinema Studio for video", ["GitHub for images and Vercel for video", "Claude alone for both", "Google Docs for images and email for video"], "ChatGPT made images; Higgsfield / Cinema Studio made video."),
+          mc("The Creative Review skill scored the work as if judged by…", "Top agencies: BBH, Ogilvy and McCann", ["Only the client's friends", "Instagram follower counts", "A random audience poll"], "The review used the standards of BBH, Ogilvy and McCann."),
+          mc("Which scored higher: the 3-frame Instagram Story or the single feed post?", "The Story (about 5.7/10 vs 4.3/10), because it tells the idea in a sequence", ["The feed post (about 5.7/10 vs 4.3/10)", "Both scored 10/10", "Both scored exactly the same"], "The Story's sequence communicated the idea better: about 5.7/10 versus 4.3/10."),
+          mc('What lesson did the higher-scoring "hand on the clasp" visual teach?', "A stronger, more surprising idea beats a prettier but generic image", ["Polish matters more than the idea", "Always use a celebrity face", "More images always mean better work"], "Improve the concept, not just the surface polish."),
         ],
       },
     ],

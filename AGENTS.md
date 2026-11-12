@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep session content in the shared sessions data and render matching/ordering games separately from quizzes so new sessions reuse the existing hub without changing old games.
