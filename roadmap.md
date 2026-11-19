@@ -1,2 +1,4 @@
 - [x] Add the 30 Oct session and its three games.
 - [x] Check scoring, replay, and phone/laptop layouts.
+- [x] Add the 13 Nov LinkedIn session tab (speaker card, About, her role, GEO, takeaways + game placeholders).
+- [ ] Add the 13 Nov takeaways and game once Cindy's slides are released.

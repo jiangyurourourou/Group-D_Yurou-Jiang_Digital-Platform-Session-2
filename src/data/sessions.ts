@@ -16,17 +16,33 @@ export type Game = {
   questions: Question[];
 };
 
+export type Speaker = {
+  name: string;
+  role: string;
+  initials: string; // shown in the round avatar, e.g. "CL"
+  accent?: "linkedin"; // colour accent for the speaker card
+};
+
+export type InfoSection = {
+  title: string;
+  items: string[];
+};
+
 export type Session = {
   id: string;
   date: string; // e.g. "9 Oct"
   event: string; // e.g. "Vibe Coding · ESSEC x LaunchLab"
-  title: string; // tab title, e.g. "Part 1 · Yibo – Design & Build with Claude"
+  title: string; // session title shown on the tab's page
+  tabLabel?: string; // short label for the tab bar; defaults to "date · title"
   speakers: string[];
+  speaker?: Speaker; // rendered as a speaker card with an initials avatar
   subtitle?: string;
   intro?: string;
   takeawayCards?: boolean;
   takeaways: string[];
-  games: Game[];
+  sections?: InfoSection[]; // extra content cards, e.g. "About LinkedIn"
+  callout?: { title: string; text: string }; // one highlighted card
+  games: Game[]; // empty list => "Game coming soon" placeholder
 };
 
 // Helper: correct answer first, wrong ones after (options get shuffled when played).
@@ -209,5 +225,45 @@ export const sessions: Session[] = [
         ],
       },
     ],
+  },
+  {
+    id: "linkedin-13-nov",
+    date: "13 Nov",
+    event: "Guest Speaker Session",
+    title: "LinkedIn in the Era of LLM: from SEO to GEO",
+    tabLabel: "13 Nov · LinkedIn: from SEO to GEO",
+    speakers: ["Cindy Leong"],
+    speaker: {
+      name: "Cindy Leong",
+      role: "Head of Scaled Agency Development, APAC, LinkedIn",
+      initials: "CL",
+      accent: "linkedin",
+    },
+    takeaways: ["Coming soon – slides not yet released"],
+    takeawayCards: true,
+    sections: [
+      {
+        title: "About LinkedIn",
+        items: [
+          "Connects the world's professionals to make them more productive and successful",
+          "More than 1 billion members, including executives from every Fortune 500 company",
+          "Revenue from Talent Solutions, Marketing Solutions, Sales Solutions and Premium Subscriptions",
+          "Headquartered in Silicon Valley, with offices across the globe",
+        ],
+      },
+      {
+        title: "Cindy's role at LinkedIn",
+        items: [
+          "Leads the Scaled Agency Team in APAC, empowering independent agencies",
+          "Develops and implements strategies to build agencies' capabilities and knowledge",
+          "Drives value for clients on LinkedIn through tailored support for their agencies",
+        ],
+      },
+    ],
+    callout: {
+      title: "What is GEO?",
+      text: "SEO helps you rank in search engines. GEO (Generative Engine Optimization) helps your brand show up in answers from AI tools like ChatGPT, Claude and Gemini.",
+    },
+    games: [],
   },
 ];

@@ -9,7 +9,7 @@ const session = sessions.find((s) => s.id === "marketing-30-oct");
 
 describe("30 Oct session game rules", () => {
   it("has 6 roles, 6 handoff steps, and 10 quiz questions after the 9 Oct sessions", () => {
-    expect(sessions.map((s) => s.date)).toEqual(["9 Oct", "9 Oct", "9 Oct", "30 Oct"]);
+    expect(sessions.map((s) => s.date)).toEqual(["9 Oct", "9 Oct", "9 Oct", "30 Oct", "13 Nov"]);
     expect(session?.games.map((g) => g.pairs?.length ?? g.steps?.length ?? g.questions.length)).toEqual([6, 6, 10]);
   });
   it("places human approval before production in the correct chain", () => {

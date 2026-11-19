@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep session content in the shared sessions data and render matching/ordering games separately from quizzes so new sessions reuse the existing hub without changing old games.
+- Add new session content as data in src/data/sessions.ts (optional tabLabel, speaker, sections, callout fields); a session whose games list is empty shows the "Game coming soon" placeholder instead of a game.

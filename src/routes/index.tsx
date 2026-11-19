@@ -40,7 +40,7 @@ function Index() {
           <button onClick={() => setTab("home")} className={tab === "home" ? "tab tab-active" : "tab"}>Home</button>
           {sessions.map((s) => (
             <Button variant={tab === s.id ? "default" : "ghost"} key={s.id} onClick={() => setTab(s.id)} className={`${tab === s.id ? "tab tab-active" : "tab"} h-auto shrink-0 shadow-none`}>
-              {s.date} · {s.title}
+              {s.tabLabel ?? `${s.date} · ${s.title}`}
             </Button>
           ))}
         </div>
@@ -63,13 +63,16 @@ function Index() {
               </ol>
             </section>
             <div className="grid gap-3 sm:grid-cols-2">
-              {sessions.map((s) => (
-                <button key={s.id} onClick={() => setTab(s.id)} className="card text-left transition hover:-translate-y-1">
-                  <span className="pill">{s.date} · {s.event}</span>
-                  <p className="mt-2 font-display text-xl">{s.title}</p>
-                  <p className="text-sm text-muted-foreground">{s.games.reduce((n, g) => n + g.questions.length, 0)} questions{s.games.some((g) => g.kind) ? " · matching & ordering" : ""}</p>
-                </button>
-              ))}
+              {sessions.map((s) => {
+                const count = s.games.reduce((n, g) => n + g.questions.length, 0);
+                return (
+                  <button key={s.id} onClick={() => setTab(s.id)} className="card text-left transition hover:-translate-y-1">
+                    <span className="pill">{s.date} · {s.event}</span>
+                    <p className="mt-2 font-display text-xl">{s.title}</p>
+                    <p className="text-sm text-muted-foreground">{count === 0 ? "Game coming soon 🎮" : `${count} questions${s.games.some((g) => g.kind) ? " · matching & ordering" : ""}`}</p>
+                  </button>
+                );
+              })}
             </div>
           </>
         ) : (
@@ -77,7 +80,7 @@ function Index() {
             <section className="card">
               <span className="pill">{session.date} · {session.event}</span>
               <h2 className="mt-2 font-display text-3xl">{session.title}</h2>
-              <p className="text-sm text-muted-foreground">Speaker: {session.speakers.join(", ")}</p>
+              {!session.speaker && <p className="text-sm text-muted-foreground">Speaker: {session.speakers.join(", ")}</p>}
               {session.subtitle && <p className="mt-3 font-display text-lg">{session.subtitle}</p>}
               {session.intro && <p className="mt-3 leading-relaxed">{session.intro}</p>}
               {!session.takeawayCards && <>
@@ -90,6 +93,34 @@ function Index() {
               </ul>
               </>}
             </section>
+            {session.speaker && (
+              <section className="card flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+                <span className={session.speaker.accent === "linkedin" ? "avatar avatar-linkedin shrink-0" : "avatar shrink-0"}>{session.speaker.initials}</span>
+                <div>
+                  <h2 className="font-display text-2xl">{session.speaker.name}</h2>
+                  <p className="mt-1 text-sm text-muted-foreground">{session.speaker.role}</p>
+                  {session.speaker.accent === "linkedin" && <span className="chip-linkedin mt-3">LinkedIn</span>}
+                </div>
+              </section>
+            )}
+            {session.sections?.map((sec) => (
+              <section key={sec.title} className="card">
+                <h3 className="font-display text-2xl"><Bow /> {sec.title}</h3>
+                <hr className="ribbon-line my-4" />
+                <ul className="space-y-2">
+                  {sec.items.map((item) => (
+                    <li key={item} className="flex gap-2"><span className="text-muted-foreground">♡</span>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+            {session.callout && (
+              <section className="card">
+                <h3 className="font-display text-2xl"><Bow /> {session.callout.title}</h3>
+                <hr className="ribbon-line my-4" />
+                <p className="leading-relaxed">{session.callout.text}</p>
+              </section>
+            )}
             {session.takeawayCards && <section>
               <h3 className="mb-4 font-display text-xl"><Bow /> Key takeaways</h3>
               <div className="grid gap-3 sm:grid-cols-2">{session.takeaways.map((t) => <article key={t} className="card !p-5 text-sm leading-relaxed"><span className="mr-2 text-muted-foreground">♡</span>{t}</article>)}</div>
@@ -97,6 +128,11 @@ function Index() {
             {session.games.map((g) => (
               g.kind === "matching" ? <MatchingGame key={session.id + g.title} game={g} /> : g.kind === "ordering" ? <OrderingGame key={session.id + g.title} game={g} /> : <QuizGame key={session.id + g.title} game={g} />
             ))}
+            {session.games.length === 0 && (
+              <section className="card text-center">
+                <p className="font-display text-2xl"><Bow /> Game coming soon 🎮</p>
+              </section>
+            )}
           </>
         )}
       </main>
