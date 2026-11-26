@@ -128,6 +128,7 @@ function Index() {
             {session.games.map((g) => (
               g.kind === "matching" ? <MatchingGame key={session.id + g.title} game={g} /> : g.kind === "ordering" ? <OrderingGame key={session.id + g.title} game={g} /> : <QuizGame key={session.id + g.title} game={g} />
             ))}
+            {session.note && <p className="text-center text-sm italic text-muted-foreground">{session.note}</p>}
             {session.games.length === 0 && (
               <section className="card text-center">
                 <p className="font-display text-2xl"><Bow /> Game coming soon 🎮</p>

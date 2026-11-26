@@ -12,6 +12,7 @@ describe("13 Nov LinkedIn session", () => {
       "vibe-3-rishabh",
       "marketing-30-oct",
       "linkedin-13-nov",
+      "vitaliy-cape",
     ]);
   });
 

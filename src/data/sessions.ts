@@ -42,6 +42,7 @@ export type Session = {
   takeaways: string[];
   sections?: InfoSection[]; // extra content cards, e.g. "About LinkedIn"
   callout?: { title: string; text: string }; // one highlighted card
+  note?: string; // small note at the bottom of the tab
   games: Game[]; // empty list => "Game coming soon" placeholder
 };
 
@@ -265,5 +266,51 @@ export const sessions: Session[] = [
       text: "SEO helps you rank in search engines. GEO (Generative Engine Optimization) helps your brand show up in answers from AI tools like ChatGPT, Claude and Gemini.",
     },
     games: [],
+  },
+  {
+    id: "vitaliy-cape",
+    date: "20 Nov",
+    event: "Guest Speaker Session",
+    title: "Stop Winning Crowded Races: Entrepreneurship & Southeast Asia",
+    tabLabel: "20 Nov · Stop Winning Crowded Races",
+    speakers: ["Vitaliy Nechaev"],
+    speaker: { name: "Vitaliy Nechaev", role: "Cape.io", initials: "VN" },
+    intro: "Vitaliy shared lessons from building and exiting companies, the focused approach he now follows at Cape.io, and why Kuala Lumpur and Johor Bahru are promising cities in Southeast Asia for young people.",
+    takeawayCards: true,
+    takeaways: [
+      "\u201cStop trying to win crowded races\u201d: his most costly mistakes came from crowded markets, his successes from quieter, underserved areas",
+      "In saturated markets it is hard to stand out and grow; overlooked niches give you an edge",
+      "The same works for careers: look for less obvious paths where you add distinctive value",
+      "Cape.io's 3 principles: focus on one specific business need, prove it with real measurable results, and work with an award-winning team that can deliver",
+      "Kuala Lumpur (ranked 1st): the natural second market after Singapore, well connected to the region and much cheaper",
+      "Johor Bahru (ranked 2nd): right next to Singapore, so you can live there at lower cost and commute daily to work in Singapore",
+    ],
+    note: "Draft \u2013 to be checked against the slides.",
+    games: [
+      {
+        title: "Game A \u2013 Crowded race or quiet opportunity?",
+        questions: [
+      { question: 'Opening another bubble-tea shop on a street that already has five', options: ["Crowded race", "Quiet opportunity"], answer: 0, explanation: 'Five shops already fight for the same customers — a crowded race that is hard to win.' },
+      { question: 'Building a booking tool for a small industry nobody serves well yet', options: ["Crowded race", "Quiet opportunity"], answer: 1, explanation: 'An underserved niche means little competition — exactly the quiet race worth winning.' },
+      { question: 'Applying for the same famous graduate scheme as everyone in your class', options: ["Crowded race", "Quiet opportunity"], answer: 0, explanation: 'Everyone is chasing the same spot, so it is hard to stand out — a crowded race.' },
+      { question: 'Becoming the go-to marketing person for a niche B2B sector', options: ["Crowded race", "Quiet opportunity"], answer: 1, explanation: 'Few people specialise there, so you add distinctive value instead of joining a crowded race.' },
+      { question: 'Launching yet another general food-delivery app', options: ["Crowded race", "Quiet opportunity"], answer: 0, explanation: 'The market is saturated with big players — a classic crowded race.' },
+      { question: 'Being one of the first to build a career in a fast-growing second city like Kuala Lumpur', options: ["Crowded race", "Quiet opportunity"], answer: 1, explanation: 'Getting in early where others are not looking yet is a quiet opportunity, not a crowded race.' },
+        ],
+      },
+      {
+        title: "Game B \u2013 Quick quiz", shuffle: true,
+        questions: [
+          mc("Where did many of the speaker's most expensive mistakes come from?", "Competing in markets where everyone else was already competing", ["Moving into underserved niches too early", "Hiring an award-winning team", "Measuring results too carefully"], "His costliest mistakes came from crowded races; his wins came from quieter markets."),
+          mc("Why can an overlooked niche beat a crowded market?", "There is less competition, so it is easier to stand out and grow", ["Niches always have bigger budgets", "Crowded markets have no customers", "Niches need no proof of results"], "Fewer competitors means it is easier to be noticed and grow."),
+          mc("Which is NOT one of Cape.io's three principles?", "Offer as many different services as possible", ["Focus on one specific business need", "Prove it with real, measurable results", "Work with an award-winning team that can deliver"], "Cape.io does the opposite: it focuses on one specific business need."),
+          mc("\u201cProve it with real, measurable results\u201d means\u2026", "Show clients numbers that changed, not just promises", ["Promise big results in the pitch", "Win as many awards as possible", "Offer the lowest price"], "Measurable proof means showing what actually changed for the client."),
+          mc("Which city did he rank 1st as the next market after Singapore?", "Kuala Lumpur", ["Johor Bahru", "Bangkok", "Jakarta"], "Kuala Lumpur was ranked 1st; Johor Bahru came 2nd."),
+          mc("Why is Kuala Lumpur attractive?", "Well connected to Singapore and the region, and much cheaper", ["It has no competition at all", "It is more expensive but more prestigious", "You can walk to Singapore from there"], "Strong regional links plus much lower costs make it the natural second market."),
+          mc("What makes Johor Bahru special?", "You can live there at lower cost and commute daily to work in Singapore", ["It is the capital of Malaysia", "It is the biggest city in Southeast Asia", "It has the highest salaries in the region"], "Right next to Singapore: lower living costs with a daily commute."),
+          mc("How can you apply his idea to your own career?", "Look for a less obvious path where you can create distinctive value", ["Apply to the same roles as everyone else", "Avoid any specialisation", "Pick whatever job is most popular"], "Stop winning crowded races \u2014 find a path where you stand out."),
+        ],
+      },
+    ],
   },
 ];
